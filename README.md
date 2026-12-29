@@ -8,11 +8,13 @@ a coding agent for windows that runs on ur own pc, written in rust. by [holdonqu
 
 open a folder, say what u want, n it reads the code, makes the change, runs ur tests n fixes what it broke. it asks before every edit n command unless u tell it not to. no account, no usage limit, ur code stays on ur pc.
 
+depending on ur pc its comparable to claude code. it works the same way, but the model runs on ur own pc, so how smart it is comes down to how much memory u have. the best claude models r still ahead. [heres what each pc gets](#the-models).
+
 jitto (じっと) is japanese for staying still, or watching something closely.
 
 ## download
 
-theres no download up yet, so for now u build it urself. thats [down here](#build-it).
+**[download jitto for windows](https://github.com/dwindles/jitto/releases/latest/download/jitto-windows.zip)** (26 mb). unzip it anywhere n open `jitto.exe`, theres nothing to install.
 
 the app isnt signed, so windows may say it doesnt know it. hit more info, then run anyway.
 
@@ -83,7 +85,7 @@ it only goes online when u download a model or a manual, or allow a command that
 
 ## build it
 
-u need rust with the msvc tools, n a [llama.cpp release](https://github.com/ggml-org/llama.cpp/releases) for windows with vulkan, unpacked into `engine\b13759`.
+u dont have to, the download is [up here](#download). if u want to anyway, u need rust with the msvc tools, n a [llama.cpp release](https://github.com/ggml-org/llama.cpp/releases) for windows with vulkan, unpacked into `engine\b13759`.
 
 ```
 cargo test
