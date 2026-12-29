@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jitto</title>
+<link rel="icon" href="mark.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<canvas id="wash" aria-hidden="true"></canvas>
+<header id="top">
+  <div id="grip"></div>
+  <div class="mark"><img src="mark.png" alt="" width="26" height="26">Jitto</div>
+  <div class="holder">
+    <button id="projectBtn" class="drop" aria-haspopup="true"><span id="pname">Open a project</span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3l3.5 4 3.5-4"/></svg></button>
+    <div id="projMenu" class="sheet" hidden></div>
+  </div>
+  <h1 id="title"></h1>
+  <div class="holder right">
+    <button id="modelBtn" class="drop" aria-haspopup="true"><span id="mname">No model</span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3l3.5 4 3.5-4"/></svg></button>
+    <div id="modelMenu" class="sheet" hidden></div>
+  </div>
+  <button id="settingsBtn">Settings</button>
+  <div class="win">
+    <button id="winMin" aria-label="Minimise"><svg viewBox="0 0 10 10"><path d="M0 5.5h10"/></svg></button>
+    <button id="winMax" aria-label="Maximise"><svg viewBox="0 0 10 10"><path class="one" d="M.5.5h9v9h-9z"/><path class="two" d="M.5 2.5h7v7h-7zM2.5 2.5v-2h7v7h-2"/></svg></button>
+    <button id="winClose" aria-label="Close"><svg viewBox="0 0 10 10"><path d="M.5.5l9 9M9.5.5l-9 9"/></svg></button>
+  </div>
+</header>
+
+<aside id="side">
+  <div id="chatSide">
+    <button id="newChat" class="key">New chat</button>
+    <nav id="chats" aria-label="Chats"></nav>
+  </div>
+  <div id="setSide" hidden>
+    <button id="backBtn" class="key">Back to the chat</button>
+    <nav id="sections" aria-label="Settings">
+      <button data-sec="look">Look</button>
+      <button data-sec="models">Models</button>
+      <button data-sec="ask">What it may do</button>
+      <button data-sec="check">Checking its work</button>
+      <button data-sec="docs">Documentation</button>
+      <button data-sec="notes">Notes and manners</button>
+      <button data-sec="engine">Engine</button>
+      <button data-sec="about">About</button>
+    </nav>
+  </div>
+</aside>
+
+<main>
+  <div id="warn" role="alert" hidden></div>
+  <section id="chatView"><div id="log"></div></section>
+
+  <section id="settingsView" hidden>
+    <div class="form" data-sec="look">
+      <h2>Look</h2>
+      <p class="lead">Pick a picture and the window takes its colours.</p>
+      <div id="pics" role="group" aria-label="Picture"></div>
+      <div class="f" id="onlyRow"><label for="only">Only for this project</label><div><input type="checkbox" id="only"><p id="onlyHelp"></p></div></div>
+      <div class="f"><span class="l">Light or dark</span><div><div class="pick" data-k="Paper"><button data-v="auto">Same as Windows</button><button data-v="day">Light</button><button data-v="night">Dark</button></div></div></div>
+      <div class="f"><label for="MatchPicture">Colour from the picture</label><div><input type="checkbox" id="MatchPicture" data-look></div></div>
+      <div class="f" id="accentRow"><label for="Accent">Your own colour</label><div class="colours"><input type="color" id="Accent" data-look><span id="swatches"></span></div></div>
+      <div class="f"><label for="Behind">Show it behind the window</label><div><input type="checkbox" id="Behind" data-look></div></div>
+      <div class="f" data-behind><label for="Blur">Blur</label><div><input type="range" id="Blur" data-look min="0" max="100"></div></div>
+      <div class="f" data-behind><label for="Dark">Fade the picture</label><div><input type="range" id="Dark" data-look min="0" max="90"></div></div>
+      <div class="f" data-behind><label for="Panels">Solid page</label><div><input type="range" id="Panels" data-look min="30" max="100"></div></div>
+      <div class="f"><label for="Corners">Round corners</label><div><input type="range" id="Corners" data-look min="0" max="14"></div></div>
+      <div class="f"><label for="Font">Font</label><div><select id="Font" data-look></select></div></div>
+      <div class="f"><label for="CodeFont">Font for code</label><div><select id="CodeFont" data-look></select></div></div>
+      <div class="f"><label for="TextSize">Text size</label><div><input type="range" id="TextSize" data-look min="12" max="22"></div></div>
+      <div class="f"><span class="l">Chats on the</span><div><div class="pick" data-look="Chats"><button data-v="left">Left</button><button data-v="right">Right</button></div></div></div>
+      <p class="more"><button id="resetLook" class="line">Put the look back to how it came</button></p>
+    </div>
+
+    <div class="form" data-sec="models" hidden>
+      <h2 id="modelsHead">Models</h2>
+      <p id="pcLine" class="lead"></p>
+      <div id="engineGone"></div>
+      <div id="here"></div>
+      <p class="more"><span id="modelsPath"></span> <button id="pickModels" class="line">Use a different folder</button> <button id="openModels" class="line">Open the folder</button></p>
+      <h3 id="getHead">Download another</h3>
+      <p id="getLine"></p>
+      <div id="specs">
+        <label>Memory (RAM)<select id="fRam"></select></label>
+        <label>Graphics card (VRAM)<select id="fVram"></select></label>
+        <label>Free space<select id="fFree"></select></label>
+        <label>Kind<select id="fKind"><option value="">Both</option><option value="abliterated">Abliterated</option><option value="official">Official</option></select></label>
+      </div>
+      <p id="fNote" hidden></p>
+      <div id="offers"></div>
+    </div>
+
+    <div class="form" data-sec="ask" hidden>
+      <h2>What it may do</h2>
+      <div class="f"><label for="PlanFirst">Plan first</label><div><input type="checkbox" id="PlanFirst"><p>It writes a plan and waits for your yes before it changes anything.</p></div></div>
+      <div class="f"><label for="AutoApproveEdits">Edit without asking</label><div><input type="checkbox" id="AutoApproveEdits"><p>Edits are saved straight away. You can still undo the latest request's edits in one go.</p></div></div>
+      <div class="f"><label for="AutoApproveCommands">Run commands without asking</label><div><input type="checkbox" id="AutoApproveCommands"><p>It still asks before commands that look like they delete files, use the internet or leave the project. It can't spot every one, and commands can't be undone.</p></div></div>
+      <div class="f"><label for="MaxSteps">Most steps per request</label><div><input id="MaxSteps" class="num" type="number" min="5" max="200"></div></div>
+      <div class="f"><label for="CommandTimeoutSeconds">Stop a command after</label><div><input id="CommandTimeoutSeconds" class="num" type="number" min="10"> seconds</div></div>
+    </div>
+
+    <div class="form" data-sec="check" hidden>
+      <h2>Checking its work</h2>
+      <div class="f"><label for="AutoCheck">Test after edits</label><div><input type="checkbox" id="AutoCheck"><p>Runs the command below when it's done editing, and has it fix what fails.</p></div></div>
+      <div class="f"><label for="checkCmd">Test command</label><div><input id="checkCmd"><p id="checkHelp"></p></div></div>
+      <div class="f"><label for="MaxFixAttempts">Tries at fixing</label><div><input id="MaxFixAttempts" class="num" type="number" min="0" max="10"></div></div>
+      <div class="f"><label for="Review">Take a second look</label><div><input type="checkbox" id="Review"><p>When it's done, it rereads its own change from scratch and fixes what it got wrong. Adds a few minutes, and catches bugs the tests miss.</p></div></div>
+      <div class="f"><span class="l">Think before answering</span><div><div class="pick" data-k="Effort"><button data-v="off">No</button><button data-v="low">A little</button><button data-v="high">A lot</button></div><p>More thinking gives better code and slower answers. Only some models can.</p></div></div>
+    </div>
+
+    <div class="form" data-sec="docs" hidden>
+      <h2>Documentation</h2>
+      <p class="lead">Give it the real manuals for what you use, so it looks things up instead of guessing. They come from devdocs.io and are searched on this PC.</p>
+      <div id="docsHave"></div>
+      <div class="find"><input id="docsFind" placeholder="Find a manual, like Python or Godot" aria-label="Find a manual"></div>
+      <div id="docsList"></div>
+    </div>
+
+    <div class="form" data-sec="notes" hidden>
+      <h2>Notes and manners</h2>
+      <div class="f"><label for="Personality">How to talk and work</label><textarea id="Personality" rows="4" placeholder="Explain changes in one line. Use tabs. Prefer Rust."></textarea></div>
+      <div class="f"><label for="Learn">Learn from mistakes</label><div><input type="checkbox" id="Learn"><p>When a test fails and it finds out why, it keeps a one-line note for next time.</p></div></div>
+      <div class="f"><label for="notes">Notes for this project</label><div><textarea id="notes" rows="9"></textarea><p id="notesHelp"></p></div></div>
+      <div class="f"><label for="UseClaudeMemory">Read Claude Code's notes</label><div><input type="checkbox" id="UseClaudeMemory"><p>If you also use Claude Code, it can read the notes saved there for this project.</p></div></div>
+      <div class="f"><label for="ClaudeMemoryRoot">Where those are</label><div><input id="ClaudeMemoryRoot"></div></div>
+    </div>
+
+    <div class="form" data-sec="engine" hidden>
+      <h2>Engine</h2>
+      <div class="f"><span class="l">Run models with</span><div><div class="pick" data-k="Backend"><button data-v="own">Jitto</button><button data-v="ollama">Ollama</button><button data-v="openai">LM Studio or similar</button></div><p>Jitto has its own engine. It starts with your first message and stops when you close the app.</p></div></div>
+      <div class="f" data-for="ollama"><label for="OllamaUrl">Ollama address</label><div><input id="OllamaUrl"></div></div>
+      <div class="f" data-for="openai"><label for="OpenAiUrl">Server address</label><div><input id="OpenAiUrl"></div></div>
+      <div class="f" data-for="ollama openai"><label for="Temperature">Randomness</label><div><input id="Temperature" class="num" type="number" step="0.05" min="0" max="2"><p>0.1 to 0.3 works best for code.</p></div></div>
+      <div class="f" data-for="own ollama"><span class="l">Run it on</span><div><div class="pick" data-k="Device"><button data-v="gpu">Graphics card</button><button data-v="cpu">Processor only</button></div><p>Processor only is slower, and leaves the graphics card free for games.</p></div></div>
+      <div class="f"><label for="ContextTokens">How much it can hold</label><div><input id="ContextTokens" class="num" type="number" step="1024"> tokens<p>A token is about 4 letters. This covers your chat and the code it has read. More takes more memory.</p></div></div>
+    </div>
+
+    <div class="form" data-sec="about" hidden>
+      <h2>Jitto <span id="ver"></span></h2>
+      <p class="lead">A coding agent that runs on your own PC. No account and no usage limit.</p>
+      <p>Your code and chats stay here. It goes online only when you download a model or a manual, or allow a command that does.</p>
+      <p>A command you allow can do anything you can do, so read it before you say yes.</p>
+      <p>Jitto (じっと) is Japanese for staying still, or watching closely without looking away. Made by <a href="https://holdonquietly.com" target="_blank">holdonquietly</a>. Models run on llama.cpp.</p>
+      <p><button id="openLicences" class="line">Licences</button> <button id="openData" class="line">Open the data folder</button></p>
+    </div>
+  </section>
+
+  <div id="desk">
+    <div id="now" hidden><span id="status" role="status"></span><span id="clock"></span></div>
+    <textarea id="input" rows="2" aria-label="Message"></textarea>
+    <div class="row">
+      <label class="flip"><input type="checkbox" id="plan">Plan first</label>
+      <span id="checkInfo"></span>
+      <span id="held" hidden></span>
+      <button id="send" class="key main">Send</button>
+    </div>
+  </div>
+</main>
+<div id="toast" role="status" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

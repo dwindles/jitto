@@ -1,0 +1,42 @@
+[package]
+name = "jitto"
+version = "3.0.0"
+edition = "2021"
+authors = ["dwindles"]
+license = "MIT"
+repository = "https://github.com/dwindles/jitto"
+homepage = "https://holdonquietly.com"
+description = "A coding agent that runs on your own PC"
+
+[lib]
+name = "jitto_core"
+path = "src/lib.rs"
+
+[[bin]]
+name = "jitto"
+path = "src/main.rs"
+
+[dependencies]
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+futures-util = { version = "0.3", default-features = false }
+regex = "1"
+reqwest = { version = "0.12", default-features = false, features = ["native-tls", "stream"] }
+rfd = "0.15"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+sha1 = "0.10"
+sha2 = "0.10"
+tao = "0.38.0"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "process", "io-util", "sync", "net"] }
+tokio-util = "0.7"
+wry = "0.58.2"
+windows = { version = "0.62", features = ["Win32_Foundation", "Win32_Graphics_Dwm", "Win32_Graphics_Dxgi", "Win32_Graphics_Dxgi_Common", "Win32_Graphics_Gdi", "Win32_Security", "Win32_Storage_FileSystem", "Win32_System_JobObjects", "Win32_System_SystemInformation", "Win32_System_Threading"] }
+
+[build-dependencies]
+winresource = "0.1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
